@@ -205,20 +205,7 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
  </div>
 </footer>
 
-<div class="modal-backdrop" id="modal">
- <div class="modal">
-  <button class="close" onclick="closeModal()">✕</button>
-  <h2 id="modalTitle">Педагог регистрацията</h2>
-  <p id="modalText">Демо-форма личного кабинета. В настоящем сайте данные будут сохраняться в защищённой базе.</p>
-  <form onsubmit="event.preventDefault();closeModal();showToast('Демо: форма отправлена. Реальная регистрация будет подключена при разработке.');">
-   <div class="field"><label>Аатыҥ, фамилия / ФИО</label><input required placeholder="ФИО"></div>
-   <div class="field"><label>Email</label><input required type="email" placeholder="name@example.com"></div>
-   <div class="field"><label>Улууһа / Улус</label><select><option>Бүлүү улууһа</option><option>Нюрба улууһа</option><option>Сунтаар улууһа</option><option>Өрөспүүбүлүкэҕэ атын улуустар</option></select></div>
-   <div class="field"><label>Пароль</label><input required type="password" placeholder="Не менее 8 символов"></div>
-   <button class="btn btn-primary" style="width:100%" type="submit">Регистрация</button>
-  </form>
- </div>
-</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2>Вход владельца</h2><p>Вход в редактор сайта.</p></div></div>
 <div class="modal-backdrop" id="builderModal">
  <div class="modal">
   <button class="close" onclick="closeBuilder()">✕</button>
@@ -232,8 +219,8 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
 </div>
 <div class="admin-backdrop" id="adminBackdrop" onclick="if(event.target===this)closeAdmin()">
  <div class="admin-panel">
-  <div class="admin-head"><div><span class="tag">ОҔО СААС · EDITOR</span><h2>✏️ Панель редактора</h2><p style="margin:4px 0 0;color:var(--muted)">Добавляйте и исправляйте материалы без изменения кода.</p></div><button class="close" onclick="closeAdmin()">✕</button></div>
-  <div class="admin-note">Важно: материалы сохраняются в памяти браузера на этом устройстве. Это локальный редактор-прототип, а не общая интернет-база. Для переноса изменений используйте «Скачать резервную копию».</div>
+  <div class="admin-head"><div><span class="tag">ОҔО СААС · EDITOR</span><h2>✏️ Панель редактора</h2><p style="margin:4px 0 0;color:var(--muted)">Добавляйте и исправляйте материалы без изменения кода.</p></div><div style="display:flex;gap:8px;align-items:center"><button class="admin-secondary" type="button" onclick="signOutOwner()">Выйти</button><button class="close" onclick="closeAdmin()">✕</button></div></div>
+  <div class="admin-note">Материалы сохраняются в общей базе сайта. После публикации они становятся видны всем посетителям.</div>
   <form id="materialForm" onsubmit="saveMaterial(event)">
    <input type="hidden" id="editIndex" value="">
    <div class="admin-grid">
@@ -252,13 +239,19 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
   <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">Материалы сайта</h3><span class="tag" id="adminCount">0 материалов</span></div>
   <div class="admin-list" id="adminList"></div>
-  <div class="admin-actions"><button class="admin-secondary" type="button" onclick="downloadBackup()">⬇️ Скачать резервную копию</button><label class="admin-secondary" style="cursor:pointer">⬆️ Загрузить копию<input type="file" accept="application/json" onchange="restoreBackup(event)" hidden></label><button class="admin-secondary" type="button" onclick="closeAdmin();document.getElementById('materials').scrollIntoView()">Посмотреть сайт</button></div>
+  <div class="admin-actions"><button class="admin-secondary" type="button" onclick="downloadBackup()">⬇️ Скачать резервную копию</button><button class="admin-secondary" type="button" onclick="closeAdmin();document.getElementById('materials').scrollIntoView()">Посмотреть сайт</button></div>
  </div>
 </div>
 <div class="modal-backdrop" id="storyModal" onclick="if(event.target===this)closeStory()"><div class="modal"><button class="close" onclick="closeStory()">✕</button><h2 id="storyModalTitle"></h2><div id="storyModalBody" style="white-space:pre-wrap;line-height:1.75"></div></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://wyccgmbdingeolokifcj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_jsRhM-QFy2bRlr0ml4GwLg_I0rLsJhi";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let currentUser = null;
+let demoMaterials = [];
 const defaultMaterials=[
  {title:"Күһүн уһун бырааһынньыгын сценарийа",titleRu:"Осенний праздник",cat:"Сценарийдар",age:"5–6 саастаах",author:"Педагог — демо",desc:"Күһүн туһунан тематическай утренникка сценарий.",icon:"🍂",body:""},
  {title:"Түһүмэхтээх дидактическай оонньуу",titleRu:"Дидактическая игра",cat:"Оонньуулар",age:"4–5 саастаах",author:"Педагог — демо",desc:"Сахалыы саҥаны байытыыга аналлаах оонньуу.",icon:"🧩",body:""},
@@ -267,33 +260,49 @@ const defaultMaterials=[
  {title:"Оҕо тылын сайдыытыгар сүбэлэр",titleRu:"Советы по развитию речи",cat:"Төрөппүттэргэ",age:"3–4 саастаах",author:"Методическай копилка",desc:"Дьиэ кэргэҥҥэ тыл сайдыытын өйүүр сүбэлэр.",icon:"💬",body:""},
  {title:"Саха оонньуулара",titleRu:"Якутские игры",cat:"Оонньуулар",age:"5–6 саастаах",author:"Педагог — демо",desc:"Төрүт оонньууларынан оҕо хамсаныытын сайыннарыы.",icon:"🌞",body:""}
 ];
-let demoMaterials=loadMaterials();
-function loadMaterials(){try{const saved=localStorage.getItem('ogoSaasMaterialsV1');return saved?JSON.parse(saved):defaultMaterials.map(x=>({...x}));}catch(e){return defaultMaterials.map(x=>({...x}));}}
-function persistMaterials(){try{localStorage.setItem('ogoSaasMaterialsV1',JSON.stringify(demoMaterials));return true;}catch(e){showToast('Не удалось сохранить: возможно, закончилось место. Скачайте резервную копию.');return false;}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fromRow(r){return {id:r.id,title:r.title||'',titleRu:r.title_ru||'',cat:r.category||'',age:r.age_group||'',author:r.author||'',icon:r.icon||'📖',desc:r.description||'',body:r.content||'',image:r.image_url||'',fileUrl:r.file_url||''};}
+function toRow(m){return {title:m.title,title_ru:m.titleRu||null,category:m.cat,age_group:m.age,language:'sah,ru',author:m.author||null,icon:m.icon||'📖',description:m.desc,content:m.body||null,image_url:m.image||null,file_url:m.fileUrl||null,is_published:true,updated_at:new Date().toISOString()};}
+async function fetchMaterials(isAdmin=false){
+ let q=supabaseClient.from('materials').select('*').order('created_at',{ascending:false});
+ if(!isAdmin) q=q.eq('is_published',true);
+ const {data,error}=await q;
+ if(error){console.error(error);showToast('Не удалось загрузить материалы. Проверьте подключение к базе.');return;}
+ demoMaterials=(data||[]).map(fromRow);renderMaterials();if(isAdmin)renderAdminList();
+}
 function renderMaterials(){
- const q=document.getElementById('searchInput').value.toLowerCase();
- const c=document.getElementById('categoryFilter').value;
- const a=document.getElementById('ageFilter').value;
- const filtered=demoMaterials.filter(m=>(!q||(m.title+" "+(m.titleRu||"")+" "+m.desc+" "+m.cat).toLowerCase().includes(q))&&(!c||m.cat===c)&&(!a||m.age===a));
+ const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+ const c=document.getElementById('categoryFilter')?.value||'';
+ const a=document.getElementById('ageFilter')?.value||'';
+ const filtered=demoMaterials.filter(m=>(!q||(m.title+' '+(m.titleRu||'')+' '+m.desc+' '+m.cat).toLowerCase().includes(q))&&(!c||m.cat===c)&&(!a||m.age===a));
  const list=document.getElementById('materialsList');
- list.innerHTML=filtered.map(m=>`<article class="material"><span class="tag">${esc(m.cat)}</span><h3>${esc(m.icon||'📘')} ${esc(m.title)}${m.titleRu?' / '+esc(m.titleRu):''}</h3><p>${esc(m.desc)}</p><div class="meta"><span>👶 ${esc(m.age)}</span><span>✍️ ${esc(m.author)}</span></div><button onclick="openMaterialByIndex(${demoMaterials.indexOf(m)})">Материал көрүү / Открыть →</button></article>`).join('');
+ list.innerHTML=filtered.map(m=>`<article class="material"><span class="tag">${esc(m.cat)}</span>${m.image?`<img src="${esc(m.image)}" alt="" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:10px">`:''}<h3>${esc(m.icon||'📘')} ${esc(m.title)}${m.titleRu?' / '+esc(m.titleRu):''}</h3><p>${esc(m.desc)}</p><div class="meta"><span>👶 ${esc(m.age)}</span><span>✍️ ${esc(m.author)}</span></div><button onclick="openMaterialById('${m.id}')">Материал көрүү / Открыть →</button></article>`).join('');
  document.getElementById('emptyState').style.display=filtered.length?'none':'block';
 }
-function openMaterialByIndex(i){const m=demoMaterials[i];if(!m)return;document.getElementById('storyModalTitle').textContent=(m.icon||'📘')+' '+m.title+(m.titleRu?' / '+m.titleRu:'');document.getElementById('storyModalBody').textContent=m.body||m.desc;document.getElementById('storyModal').classList.add('show');}
+function openMaterialById(id){const m=demoMaterials.find(x=>x.id===id);if(!m)return;document.getElementById('storyModalTitle').textContent=(m.icon||'📘')+' '+m.title+(m.titleRu?' / '+m.titleRu:'');document.getElementById('storyModalBody').textContent=m.body||m.desc;if(m.fileUrl){const a=document.createElement('a');a.href=m.fileUrl;a.target='_blank';a.rel='noopener';a.textContent='Открыть / скачать файл';a.style.display='block';a.style.marginTop='16px';document.getElementById('storyModalBody').appendChild(a);}document.getElementById('storyModal').classList.add('show');}
 function closeStory(){document.getElementById('storyModal').classList.remove('show');}
-function openAdmin(){document.getElementById('adminBackdrop').classList.add('show');renderAdminList();}
+function openAdmin(){if(!currentUser){openModal();return;}document.getElementById('adminBackdrop').classList.add('show');fetchMaterials(true);}
 function closeAdmin(){document.getElementById('adminBackdrop').classList.remove('show');}
 function resetMaterialForm(){document.getElementById('materialForm').reset();document.getElementById('editIndex').value='';document.getElementById('mAuthor').value='Томская Уруйдаана Ивановна';document.getElementById('mIcon').value='📖';}
-function saveMaterial(e){e.preventDefault();const m={title:document.getElementById('mTitle').value.trim(),titleRu:document.getElementById('mTitleRu').value.trim(),cat:document.getElementById('mCat').value,age:document.getElementById('mAge').value,author:document.getElementById('mAuthor').value.trim()||'Не указан',icon:document.getElementById('mIcon').value.trim()||'📘',desc:document.getElementById('mDesc').value.trim(),body:document.getElementById('mBody').value.trim(),image:document.getElementById('mImage').value.trim()};const idx=document.getElementById('editIndex').value;if(idx==='')demoMaterials.unshift(m);else demoMaterials[Number(idx)]=m;persistMaterials();renderMaterials();renderAdminList();resetMaterialForm();showToast('Материал сохранён на этом устройстве.');}
-function renderAdminList(){const el=document.getElementById('adminList');document.getElementById('adminCount').textContent=demoMaterials.length+' материалов';el.innerHTML=demoMaterials.map((m,i)=>`<div class="admin-item"><div><strong>${esc(m.icon||'📘')} ${esc(m.title)}</strong><small>${esc(m.cat)} · ${esc(m.age)}</small></div><div class="admin-item-actions"><button onclick="editMaterial(${i})">✏️ Изменить</button><button onclick="deleteMaterial(${i})">🗑 Удалить</button></div></div>`).join('')||'<p>Пока нет материалов. Добавьте первый материал выше.</p>';}
-function editMaterial(i){const m=demoMaterials[i];document.getElementById('editIndex').value=i;document.getElementById('mTitle').value=m.title||'';document.getElementById('mTitleRu').value=m.titleRu||'';document.getElementById('mCat').value=m.cat||'Сахалыы остуоруйалар';document.getElementById('mAge').value=m.age||'2–3 саастаах';document.getElementById('mAuthor').value=m.author||'';document.getElementById('mIcon').value=m.icon||'📖';document.getElementById('mDesc').value=m.desc||'';document.getElementById('mBody').value=m.body||'';document.getElementById('mImage').value=m.image||'';document.getElementById('materialForm').scrollIntoView({behavior:'smooth'});}
-function deleteMaterial(i){if(!confirm('Удалить этот материал?'))return;demoMaterials.splice(i,1);persistMaterials();renderMaterials();renderAdminList();showToast('Материал удалён.');}
+async function saveMaterial(e){
+ e.preventDefault();if(!currentUser){showToast('Сначала войдите в редактор.');return;}
+ const m={title:document.getElementById('mTitle').value.trim(),titleRu:document.getElementById('mTitleRu').value.trim(),cat:document.getElementById('mCat').value,age:document.getElementById('mAge').value,author:document.getElementById('mAuthor').value.trim()||'Не указан',icon:document.getElementById('mIcon').value.trim()||'📘',desc:document.getElementById('mDesc').value.trim(),body:document.getElementById('mBody').value.trim(),image:document.getElementById('mImage').value.trim()};
+ const id=document.getElementById('editIndex').value;let result;
+ if(id){result=await supabaseClient.from('materials').update(toRow(m)).eq('id',id).select().single();}
+ else{result=await supabaseClient.from('materials').insert(toRow(m)).select().single();}
+ if(result.error){console.error(result.error);showToast('Не удалось сохранить. Проверьте права доступа к таблице materials.');return;}
+ showToast('Материал опубликован на сайте!');resetMaterialForm();await fetchMaterials(true);
+}
+function renderAdminList(){const el=document.getElementById('adminList');if(!el)return;document.getElementById('adminCount').textContent=demoMaterials.length+' материалов';el.innerHTML=demoMaterials.map(m=>`<div class="admin-item"><div><strong>${esc(m.icon||'📘')} ${esc(m.title)}</strong><small>${esc(m.cat)} · ${esc(m.age)}</small></div><div class="admin-item-actions"><button onclick="editMaterial('${m.id}')">✏️ Изменить</button><button onclick="deleteMaterial('${m.id}')">🗑 Удалить</button></div></div>`).join('')||'<p>Пока нет материалов. Добавьте первый материал выше.</p>';}
+function editMaterial(id){const m=demoMaterials.find(x=>x.id===id);if(!m)return;document.getElementById('editIndex').value=id;document.getElementById('mTitle').value=m.title||'';document.getElementById('mTitleRu').value=m.titleRu||'';document.getElementById('mCat').value=m.cat||'Сахалыы остуоруйалар';document.getElementById('mAge').value=m.age||'2–3 саастаах';document.getElementById('mAuthor').value=m.author||'';document.getElementById('mIcon').value=m.icon||'📖';document.getElementById('mDesc').value=m.desc||'';document.getElementById('mBody').value=m.body||'';document.getElementById('mImage').value=m.image||'';document.getElementById('materialForm').scrollIntoView({behavior:'smooth'});}
+async function deleteMaterial(id){if(!confirm('Удалить этот материал?'))return;const {error}=await supabaseClient.from('materials').delete().eq('id',id);if(error){console.error(error);showToast('Не удалось удалить материал. Проверьте права доступа.');return;}showToast('Материал удалён.');await fetchMaterials(true);}
 function downloadBackup(){const blob=new Blob([JSON.stringify(demoMaterials,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ogo-saas-materialy.json';a.click();URL.revokeObjectURL(url);}
-function restoreBackup(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data))throw new Error();demoMaterials=data;persistMaterials();renderMaterials();renderAdminList();showToast('Резервная копия загружена.');}catch(err){showToast('Не удалось прочитать файл копии.');}};reader.readAsText(file);e.target.value='';}
 function filterCategory(cat){document.getElementById('categoryFilter').value=cat;renderMaterials()}
-function openModal(){document.getElementById('modal').classList.add('show')}
+function openModal(){const modal=document.querySelector('#modal .modal');modal.innerHTML=`<button class="close" onclick="closeModal()">✕</button><h2>Вход владельца</h2><p>Войдите, чтобы управлять материалами сайта «Оҕо саас».</p><form onsubmit="signInOwner(event)"><div class="field"><label>Email</label><input id="ownerEmail" type="email" autocomplete="username" required placeholder="Ваш email"></div><div class="field"><label>Пароль</label><input id="ownerPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></div><button class="btn btn-primary" style="width:100%" type="submit">Войти в редактор</button></form>`;document.getElementById('modal').classList.add('show');}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
+async function signInOwner(e){e.preventDefault();const email=document.getElementById('ownerEmail').value.trim();const password=document.getElementById('ownerPassword').value;const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){showToast('Не удалось войти. Проверьте email и пароль.');console.error(error);return;}currentUser=data.user;closeModal();document.getElementById('adminBackdrop').classList.add('show');await fetchMaterials(true);}
+async function signOutOwner(){await supabaseClient.auth.signOut();currentUser=null;closeAdmin();showToast('Вы вышли из редактора.');}
+async function initSite(){const {data}=await supabaseClient.auth.getSession();currentUser=data.session?.user||null;await fetchMaterials(false);}
 function openBuilder(){document.getElementById('builderModal').classList.add('show')}
 function closeBuilder(){document.getElementById('builderModal').classList.remove('show')}
 function makeLesson(){
@@ -317,7 +326,7 @@ function showToast(message){
  const t=document.getElementById('toast');t.textContent=message;t.style.display='block';
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3200);
 }
-renderMaterials();
+initSite();
 </script>
 </body>
 </html>
