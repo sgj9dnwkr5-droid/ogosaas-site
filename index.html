@@ -112,10 +112,21 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
 .cert-theme.active{box-shadow:0 0 0 3px #268ac7}
 .cert-preview-wrap{min-width:0}.cert-preview{aspect-ratio:297/210;width:100%;background:#fffdf6;border:10px ridge #d9a94c;position:relative;overflow:hidden;padding:3.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#573c27;background-size:cover;background-position:center;box-shadow:var(--shadow)}
 .cert-preview:before{content:'';position:absolute;inset:9px;border:2px solid #d8a84a;pointer-events:none}.cert-preview>*{position:relative;z-index:1}.cert-preview .cert-logo{width:65px;height:65px;object-fit:contain;margin-bottom:5px}.cert-preview h2{font-family:Georgia,serif;font-size:clamp(17px,3vw,34px);margin:5px 0 9px;color:#9b4d26;text-transform:uppercase;letter-spacing:2px}.cert-preview .cert-name{font-family:Georgia,serif;font-size:clamp(17px,3vw,30px);font-weight:bold;border-bottom:2px solid #c99a45;padding:3px 15px;margin:5px 0}.cert-preview p{margin:4px 0;max-width:85%;font-size:clamp(9px,1.3vw,15px)}.cert-preview .cert-footer{margin-top:auto;padding-top:12px;font-weight:bold;font-size:clamp(9px,1.2vw,14px)}
+.cert-award-line{font-weight:900;font-size:clamp(12px,2vw,23px);letter-spacing:1px;margin:7px 0;color:#9b4d26;text-align:center}
+.cert-rank{font-weight:1000;font-size:clamp(20px,4vw,42px);line-height:1.15;text-align:center;margin:8px 0;color:#b3261e;text-shadow:1px 1px 0 #fff,2px 3px 0 #e7c77b}
+.cert-sign{align-self:flex-start;text-align:left;white-space:pre-line;margin-top:8px;font-weight:700;font-size:clamp(9px,1.2vw,14px);max-width:70%}
+.cert-preview.frame-stars{border:12px dotted #e5b72f}.cert-preview.frame-flowers{border:12px double #db78a4;outline:5px solid #f4c8d8;outline-offset:-18px}
+.cert-preview.frame-ornament{border:14px ridge #b88642;outline:3px solid #5b7f70;outline-offset:-19px}
+.cert-preview.frame-rainbow{border:12px solid transparent;border-image:linear-gradient(90deg,#ff595e,#ffca3a,#8ac926,#1982c4,#6a4c93) 1}
+.cert-preview.frame-yakut{border:14px double #b58b45;outline:4px dashed #236f70;outline-offset:-20px}
+.cert-preview.portrait{aspect-ratio:210/297;max-width: min(100%,520px);margin:0 auto}
+.cert-preview.portrait .cert-logo{width:58px;height:58px}
+.cert-preview.portrait h2{font-size:clamp(16px,2.4vw,28px)}
+.cert-preview.portrait .cert-name{font-size:clamp(16px,2.5vw,27px)}
 .cert-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:800px){.cert-layout{grid-template-columns:1fr}.cert-section{padding:16px}.cert-preview{min-height:210px}}
 @page{size:A4 landscape;margin:0}
-@media print{body *{visibility:hidden!important}#certificatePreview,#certificatePreview *{visibility:visible!important}#certificatePreview{position:fixed;left:0;top:0;width:297mm;height:210mm;aspect-ratio:auto;border-width:10mm;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact} .cert-preview h2{font-size:28pt}.cert-preview .cert-name{font-size:25pt}.cert-preview p{font-size:13pt}.cert-preview .cert-footer{font-size:12pt}}
+@media print{body *{visibility:hidden!important}#certificatePreview,#certificatePreview *{visibility:visible!important}#certificatePreview{position:fixed;left:0;top:0;width:297mm;height:210mm;aspect-ratio:auto;border-width:10mm;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}#certificatePreview.portrait{width:210mm;height:297mm;} .cert-preview h2{font-size:28pt}.cert-preview .cert-name{font-size:25pt}.cert-preview p{font-size:13pt}.cert-preview .cert-footer{font-size:12pt}}
 
 </style>
 </head>
@@ -229,27 +240,38 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
       <label for="certBg">2. Свой фон из галереи iPad</label><input id="certBg" type="file" accept="image/*">
       <label for="certLogoFile">Загрузить логотип (один раз для этой грамоты)</label><input id="certLogoFile" type="file" accept="image/*">
       <label>Логотип на грамоте</label><select id="certLogoMode"><option value="yes">С логотипом — сверху по центру</option><option value="no">Без логотипа</option></select>
-      <label for="certType">Вид документа</label><select id="certType"><option>Грамота</option><option>Диплом</option><option>Благодарственное письмо</option><option>Добун сурук</option><option>Туоһу сурук</option><option>Махтал сурук</option></select>
+      <label for="certType">Вид документа</label><select id="certType"><option>Грамота</option><option>Диплом</option><option>Благодарственное письмо</option><option>Добун сурук</option><option>Туоһу сурук</option><option>Махтал сурук</option><option>Сертификат</option></select>
+      <label for="certOrientation">Ориентация листа</label><select id="certOrientation"><option value="landscape">Альбомная А4</option><option value="portrait">Вертикальная А4</option></select>
+      <label for="certAwardWord">Надпись о награждении</label><select id="certAwardWord"><option>Награждается</option><option>Туттарыллар</option><option>Наҕараадаланар</option><option>Выдаётся</option></select>
+      <label for="certRank">Место / уровень достижения</label><select id="certRank"><option value="">Не указывать</option><option>1 место</option><option>2 место</option><option>3 место</option><option>I ҮРДЭЛ</option><option>II ҮРДЭЛ</option><option>III ҮРДЭЛ</option></select>
+      <strong style="display:block;margin-top:14px">Выберите рамку</strong>
+      <div class="cert-themes" id="certFrames">
+       <button class="cert-theme active" type="button" title="Звёзды" style="background:radial-gradient(circle,#ffd84d 25%,#fff 27%) 0 0/18px 18px"></button>
+       <button class="cert-theme" type="button" title="Цветочки" style="background:radial-gradient(circle at 50% 20%,#f28ab2 0 25%,transparent 27%),#fff1f6"></button>
+       <button class="cert-theme" type="button" title="Орнамент" style="background:repeating-linear-gradient(45deg,#b88642 0 5px,#fff2d0 5px 10px)"></button>
+       <button class="cert-theme" type="button" title="Радуга" style="background:linear-gradient(90deg,#ff595e,#ffca3a,#8ac926,#1982c4,#6a4c93)"></button>
+       <button class="cert-theme" type="button" title="Якутская" style="background:repeating-linear-gradient(90deg,#236f70 0 5px,#e6c77b 5px 10px)"></button>
+      </div>
       <label for="certName">Кого награждаем</label><input id="certName" placeholder="Имя и фамилия">
       <label for="certOrg">Учреждение / детский сад</label><input id="certOrg" placeholder="Название учреждения">
       <label for="certReason">За что награждается</label><textarea id="certReason" placeholder="За активное участие, творчество и достижения..."></textarea>
       <label for="certSign">Подпись / должность</label><input id="certSign" placeholder="Заведующий / педагог">
       <label for="certCity">Город / населённый пункт</label><input id="certCity" placeholder="Напишите свой город или село">
-      <label for="certDate">Дата</label><input id="certDate" type="date">
+      <label for="certDate">Дата (введите в своём календарном формате)</label><input id="certDate" type="text" placeholder="Например: 06.12.2026 или дата по якутскому календарю">
       <div class="cert-actions"><button class="btn btn-primary" type="button" onclick="window.print()">🖨️ Печать / сохранить PDF</button><button class="btn btn-light" type="button" onclick="resetCertForm()">Очистить</button></div>
-      <small style="color:var(--muted)">Печать настроена на А4, альбомная ориентация. В окне печати выберите «Сохранить как PDF».</small>
+      <small style="color:var(--muted)">Печать настроена на А4. Ориентацию выбирайте выше. В окне печати выберите «Сохранить как PDF».</small>
      </div>
      <div class="cert-preview-wrap"><strong>Предварительный просмотр</strong>
       <div class="cert-preview" id="certificatePreview" style="background-image:linear-gradient(135deg,#fff7df,#fffdf5)">
        <img class="cert-logo" id="certLogoPreview" alt="Логотип" style="display:none">
        <div id="certOrgPreview" style="font-weight:bold;font-size:clamp(9px,1.2vw,14px)"></div>
-       <h2 id="certTitlePreview">Грамота</h2><div style="font-size:clamp(9px,1.2vw,14px)">НАГРАЖДАЕТСЯ</div>
+       <h2 id="certTitlePreview">Грамота</h2><div class="cert-award-line" id="certAwardPreview">Награждается</div><div class="cert-rank" id="certRankPreview"></div>
        <div class="cert-name" id="certNamePreview">Имя и фамилия</div>
        <p id="certReasonPreview">За активное участие, творчество и достижения</p>
-       <p id="certSignPreview"></p>
+       <div class="cert-sign" id="certSignPreview"></div>
        <div class="cert-footer" id="certFooterPreview">Город • дата</div>
       </div>
-      <p style="color:var(--muted);font-size:12px">На экране предпросмотр адаптируется к размеру устройства. При печати документ будет на полном листе А4 горизонтально.</p>
+      <p style="color:var(--muted);font-size:12px">Предпросмотр и печать соответствуют выбранной ориентации А4.</p>
      </div>
     </div>
    </div>
@@ -429,22 +451,31 @@ function makeLesson(){
   'repeating-linear-gradient(90deg,#d7eee4 0 18px,#277a76 18px 22px,#fff7df 22px 40px)'
  ];
  const preview=$('certificatePreview'); let bgUrl='',logoUrl='';
+ let frameClass='frame-stars';
  function update(){
   $('certTitlePreview').textContent=$('certType').value;
   $('certNamePreview').textContent=$('certName').value.trim()||'Имя и фамилия';
   $('certOrgPreview').textContent=$('certOrg').value;
   $('certReasonPreview').textContent=$('certReason').value||'За активное участие, творчество и достижения';
   $('certSignPreview').textContent=$('certSign').value;
-  const date=$('certDate').value;let dateText='дата';if(date){const d=new Date(date+'T00:00:00');dateText=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});}
+  $('certAwardPreview').textContent=$('certAwardWord').value;
+  $('certRankPreview').textContent=$('certRank').value;
+  const dateText=$('certDate').value.trim()||'дата';
   $('certFooterPreview').textContent=( $('certCity').value.trim()||'Город / населённый пункт')+' • '+dateText;
   const show=$('certLogoMode').value==='yes'&&!!logoUrl;$('certLogoPreview').style.display=show?'block':'none';if(show)$('certLogoPreview').src=logoUrl;
+  const portrait=$('certOrientation').value==='portrait';
+  preview.classList.toggle('portrait',portrait);
+  preview.classList.remove('frame-stars','frame-flowers','frame-ornament','frame-rainbow','frame-yakut');
+  preview.classList.add(frameClass);
+  const pageRule=$('certPrintPageRule')||document.createElement('style');pageRule.id='certPrintPageRule';pageRule.textContent='@media print{@page{size:A4 '+(portrait?'portrait':'landscape')+';margin:0}}';if(!pageRule.parentNode)document.head.appendChild(pageRule);
  }
  document.querySelectorAll('#certThemes .cert-theme').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('#certThemes .cert-theme').forEach(x=>x.classList.remove('active'));b.classList.add('active');preview.style.backgroundImage=themes[i];}));
+ document.querySelectorAll('#certFrames .cert-theme').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('#certFrames .cert-theme').forEach(x=>x.classList.remove('active'));b.classList.add('active');frameClass=['frame-stars','frame-flowers','frame-ornament','frame-rainbow','frame-yakut'][i];update();}));
  $('certBg').addEventListener('change',e=>{const f=e.target.files[0];if(f){if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=URL.createObjectURL(f);preview.style.backgroundImage=`url("${bgUrl}")`;}});
  $('certLogoFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=URL.createObjectURL(f);update();}});
- ['certLogoMode','certType','certName','certOrg','certReason','certSign','certCity','certDate'].forEach(id=>$(id).addEventListener('input',update));
- $('certDate').value=new Date().toISOString().slice(0,10);update();
- window.resetCertForm=function(){['certName','certOrg','certReason','certSign','certCity'].forEach(id=>$(id).value='');$('certType').selectedIndex=0;$('certDate').value=new Date().toISOString().slice(0,10);$('certBg').value='';$('certLogoFile').value='';$('certLogoMode').value='yes';if(bgUrl)URL.revokeObjectURL(bgUrl);if(logoUrl)URL.revokeObjectURL(logoUrl);bgUrl=logoUrl='';preview.style.backgroundImage=themes[0];document.querySelectorAll('#certThemes .cert-theme').forEach((b,i)=>b.classList.toggle('active',i===0));update();};
+ ['certLogoMode','certType','certName','certOrg','certReason','certSign','certCity','certDate','certOrientation','certAwardWord','certRank'].forEach(id=>$(id).addEventListener('input',update));
+ update();
+ window.resetCertForm=function(){['certName','certOrg','certReason','certSign','certCity','certDate'].forEach(id=>$(id).value='');$('certType').selectedIndex=0;$('certAwardWord').selectedIndex=0;$('certRank').value='';$('certOrientation').value='landscape';$('certBg').value='';$('certLogoFile').value='';$('certLogoMode').value='yes';if(bgUrl)URL.revokeObjectURL(bgUrl);if(logoUrl)URL.revokeObjectURL(logoUrl);bgUrl=logoUrl='';frameClass='frame-stars';preview.classList.remove('portrait');preview.style.backgroundImage=themes[0];document.querySelectorAll('#certFrames .cert-theme').forEach((b,i)=>b.classList.toggle('active',i===0));document.querySelectorAll('#certThemes .cert-theme').forEach((b,i)=>b.classList.toggle('active',i===0));update();};
 })();
 
 let language='sah';
