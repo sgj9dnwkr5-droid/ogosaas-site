@@ -106,25 +106,50 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
 .certificate-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .certificate-form .field{margin:0}.certificate-form .wide{grid-column:1/-1}
 .certificate-form input,.certificate-form select{border:1px solid var(--line);border-radius:11px;padding:12px;width:100%;background:#fff;color:var(--ink)}
+.cert-design-label{font-weight:800;margin:20px 0 10px;color:var(--ink)}
+.cert-designs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.cert-design{border:2px solid transparent;border-radius:13px;background:#fff;padding:7px;min-width:0;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cert-design.active{border-color:var(--primary,#347ca0);box-shadow:0 0 0 2px #b8ddec}
+.cert-swatch{height:48px;border-radius:8px;margin-bottom:6px;display:grid;place-items:center;font-size:23px;border:3px solid var(--swatch-border,#f4c75e);background:var(--swatch-bg,#fff7d9);color:var(--swatch-ink,#4b6c8a)}
+.cert-design:nth-child(1) .cert-swatch{--swatch-bg:linear-gradient(135deg,#fff0a8,#ffb5ce);--swatch-border:#ff8cae}
+.cert-design:nth-child(2) .cert-swatch{--swatch-bg:linear-gradient(135deg,#d9f6ff,#b9d5ff);--swatch-border:#65a9df}
+.cert-design:nth-child(3) .cert-swatch{--swatch-bg:linear-gradient(135deg,#e4ffd8,#b8e8a9);--swatch-border:#7bbd73}
+.cert-design:nth-child(4) .cert-swatch{--swatch-bg:linear-gradient(135deg,#ffe1c9,#ffc1a8);--swatch-border:#f28b65}
+.cert-design:nth-child(5) .cert-swatch{--swatch-bg:linear-gradient(135deg,#f1ddff,#d6c5ff);--swatch-border:#a88add}
+.cert-design:nth-child(6) .cert-swatch{--swatch-bg:linear-gradient(135deg,#fff4c9,#ffe08a);--swatch-border:#e7b943}
+.cert-design:nth-child(7) .cert-swatch{--swatch-bg:linear-gradient(135deg,#d5fff2,#a8e8d8);--swatch-border:#54b99d}
+.cert-design:nth-child(8) .cert-swatch{--swatch-bg:linear-gradient(135deg,#ffe1ec,#ffc1d9);--swatch-border:#df78a4}
+.cert-design:nth-child(9) .cert-swatch,.cert-design:nth-child(10) .cert-swatch{--swatch-bg:linear-gradient(135deg,#f8e6bd,#e8c77d);--swatch-border:#9b6b32;--swatch-ink:#75491d}
 .certificate-preview{display:none;margin-top:22px}
-.certificate-sheet{position:relative;background:#fffdf6;border:9px double #d6ad52;padding:35px 48px;text-align:center;min-height:470px;color:#24364b;overflow:hidden}
-.certificate-sheet:before,.certificate-sheet:after{content:'❀  ✦  ❀';position:absolute;color:#c69b42;font-size:23px;letter-spacing:8px;left:0;right:0}
-.certificate-sheet:before{top:12px}.certificate-sheet:after{bottom:12px}
-.certificate-mark{font-size:30px;color:#c69b42;letter-spacing:9px;margin:10px 0}
-.certificate-org{font-size:16px;font-weight:700;color:#64748b;margin:8px 0 18px}
-.certificate-title{font-family:Georgia,serif;font-size:42px;letter-spacing:3px;color:#315d7e;margin:12px 0}
-.certificate-recipient{font-family:Georgia,serif;font-size:32px;font-weight:bold;color:#9a6d25;margin:22px 0 12px;border-bottom:1px solid #d6c18d;padding-bottom:10px}
+.certificate-sheet{--cert-bg:#fffdf6;--cert-border:#d6ad52;--cert-ink:#24364b;--cert-title:#315d7e;--cert-name:#9a6d25;position:relative;background:var(--cert-bg);border:9px double var(--cert-border);padding:35px 48px 24px;text-align:center;min-height:470px;color:var(--cert-ink);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.certificate-sheet:before,.certificate-sheet:after{content:var(--cert-decoration,'✦  ❀  ✦');position:absolute;color:var(--cert-border);font-size:23px;letter-spacing:8px;left:0;right:0}
+.certificate-sheet:before{top:12px}.certificate-sheet:after{content:none}
+.certificate-mark{font-size:30px;color:var(--cert-border);letter-spacing:9px;margin:10px 0}
+.certificate-org{font-size:16px;font-weight:700;color:var(--cert-ink);margin:8px 0 18px}
+.certificate-title{font-family:Georgia,serif;font-size:42px;letter-spacing:3px;color:var(--cert-title);margin:12px 0}
+.certificate-recipient{font-family:Georgia,serif;font-size:32px;font-weight:bold;color:var(--cert-name);margin:22px 0 12px;border-bottom:1px solid var(--cert-border);padding-bottom:10px}
 .certificate-body{font-size:18px;line-height:1.6;white-space:pre-wrap;margin:12px auto;max-width:760px}
-.certificate-footer{display:flex;justify-content:space-between;gap:25px;margin-top:35px;text-align:left;font-size:14px}
-.certificate-footer span{display:block;border-top:1px solid #9aa8b4;padding-top:7px;min-width:170px}
-@media(max-width:650px){.certificate-form{grid-template-columns:1fr}.certificate-form .wide{grid-column:auto}.certificate-sheet{padding:30px 18px;min-height:0}.certificate-title{font-size:30px}.certificate-recipient{font-size:25px}.certificate-body{font-size:15px}.certificate-footer{flex-direction:column;margin-top:25px}}
+.certificate-footer{display:flex;justify-content:space-between;gap:25px;margin-top:28px;text-align:left;font-size:14px}
+.certificate-footer span{display:block;border-top:1px solid var(--cert-border);padding-top:7px;min-width:170px}
+.certificate-place-date{position:absolute;left:0;right:0;bottom:16px;font-weight:800;font-size:17px;letter-spacing:1px;text-align:center;margin:0;color:var(--cert-title)}
+/* Ten certificate themes */
+.certificate-sheet.design-1{--cert-bg:linear-gradient(135deg,#fff9df,#ffe3ed);--cert-border:#f28aad;--cert-title:#d34f83;--cert-name:#a34c82;--cert-decoration:'🌈  ★  🌸  ★  🌈'}
+.certificate-sheet.design-2{--cert-bg:linear-gradient(135deg,#effaff,#dcecff);--cert-border:#65a9df;--cert-title:#246b9c;--cert-name:#397db0;--cert-decoration:'☁  ✦  🦋  ✦  ☁'}
+.certificate-sheet.design-3{--cert-bg:linear-gradient(135deg,#f3ffec,#dff5d7);--cert-border:#80bd70;--cert-title:#3e8748;--cert-name:#528d43;--cert-decoration:'🌿  ✿  🌼  ✿  🌿'}
+.certificate-sheet.design-4{--cert-bg:linear-gradient(135deg,#fff4e8,#ffe0cf);--cert-border:#ed956d;--cert-title:#bd603c;--cert-name:#a94f38;--cert-decoration:'🎈  ★  🎈  ★  🎈'}
+.certificate-sheet.design-5{--cert-bg:linear-gradient(135deg,#fbf2ff,#e9e0ff);--cert-border:#a991d8;--cert-title:#7054a7;--cert-name:#8b62aa;--cert-decoration:'🦄  ✧  ⭐  ✧  🦄'}
+.certificate-sheet.design-6{--cert-bg:linear-gradient(135deg,#fffbe4,#ffedb5);--cert-border:#d8b64e;--cert-title:#94711e;--cert-name:#a77b20;--cert-decoration:'☀  ★  🌻  ★  ☀'}
+.certificate-sheet.design-7{--cert-bg:linear-gradient(135deg,#eafff8,#c9f0e5);--cert-border:#54b99d;--cert-title:#237c68;--cert-name:#287f72;--cert-decoration:'🐳  ✦  🐟  ✦  🐳'}
+.certificate-sheet.design-8{--cert-bg:linear-gradient(135deg,#fff1f6,#ffe0eb);--cert-border:#df78a4;--cert-title:#b64e7b;--cert-name:#a64b77;--cert-decoration:'🧸  ♥  🌷  ♥  🧸'}
+.certificate-sheet.design-9{--cert-bg:#fff8e8;--cert-border:#a97837;--cert-title:#75491d;--cert-name:#8b5a24;--cert-decoration:'❖  ⟡  ❖  ⟡  ❖';background-image:repeating-linear-gradient(45deg,transparent 0 17px,rgba(169,120,55,.07) 17px 20px)}
+.certificate-sheet.design-10{--cert-bg:#f8f0dc;--cert-border:#8f642f;--cert-title:#5d472b;--cert-name:#81562c;--cert-decoration:'ᛉ  ❖  ᛉ  ❖  ᛉ';background-image:radial-gradient(circle at 10% 10%,rgba(143,100,47,.12) 0 3px,transparent 4px),radial-gradient(circle at 90% 90%,rgba(143,100,47,.12) 0 3px,transparent 4px)}
+@media(max-width:650px){.certificate-form{grid-template-columns:1fr}.certificate-form .wide{grid-column:auto}.cert-designs{grid-template-columns:repeat(2,minmax(0,1fr))}.certificate-sheet{padding:30px 18px 58px;min-height:470px}.certificate-title{font-size:30px}.certificate-recipient{font-size:25px}.certificate-body{font-size:15px}.certificate-footer{flex-direction:column;margin-top:25px}.certificate-place-date{font-size:15px}}
 @media print{
  @page{size:A4 landscape;margin:8mm}
- body{background:#fff!important}
- body *{visibility:hidden!important}
+ body{background:#fff!important}body *{visibility:hidden!important}
  #certificatePreview,#certificatePreview *{visibility:visible!important}
  #certificatePreview{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0!important}
- .certificate-sheet{width:100%;height:185mm;min-height:0;border:9px double #c69b42;padding:28px 45px;display:flex;flex-direction:column;justify-content:center;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .certificate-sheet{width:100%;height:185mm;min-height:0;padding:24px 45px 18px;display:flex;flex-direction:column;justify-content:center;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .certificate-title{font-size:40px}.certificate-recipient{font-size:30px}.certificate-body{font-size:17px}
 }
 
@@ -222,7 +247,20 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
      <div class="field"><label for="certEvent">Название мероприятия</label><input id="certEvent" placeholder="Название конкурса или праздника"></div>
      <div class="field"><label for="certDate">Дата</label><input id="certDate" type="date"></div>
      <div class="field"><label for="certSigner">Подпись / должность</label><input id="certSigner" placeholder="Заведующий / руководитель"></div>
-     <div class="field"><label for="certPlace">Населённый пункт</label><input id="certPlace" placeholder="Бүлүү / Вилюйск"></div>
+
+    </div>
+    <div class="cert-design-label">Выберите один из 10 дизайнов</div>
+    <div class="cert-designs" id="certDesigns">
+     <button type="button" class="cert-design active" data-design="1" onclick="selectCertificateDesign(1)"><div class="cert-swatch">🌈</div>Радуга</button>
+     <button type="button" class="cert-design" data-design="2" onclick="selectCertificateDesign(2)"><div class="cert-swatch">🦋</div>Облачка</button>
+     <button type="button" class="cert-design" data-design="3" onclick="selectCertificateDesign(3)"><div class="cert-swatch">🌼</div>Цветочная</button>
+     <button type="button" class="cert-design" data-design="4" onclick="selectCertificateDesign(4)"><div class="cert-swatch">🎈</div>Праздничная</button>
+     <button type="button" class="cert-design" data-design="5" onclick="selectCertificateDesign(5)"><div class="cert-swatch">🦄</div>Сказочная</button>
+     <button type="button" class="cert-design" data-design="6" onclick="selectCertificateDesign(6)"><div class="cert-swatch">☀️</div>Солнечная</button>
+     <button type="button" class="cert-design" data-design="7" onclick="selectCertificateDesign(7)"><div class="cert-swatch">🐳</div>Морская</button>
+     <button type="button" class="cert-design" data-design="8" onclick="selectCertificateDesign(8)"><div class="cert-swatch">🧸</div>Милая</button>
+     <button type="button" class="cert-design" data-design="9" onclick="selectCertificateDesign(9)"><div class="cert-swatch">❖</div>Якутский узор I</button>
+     <button type="button" class="cert-design" data-design="10" onclick="selectCertificateDesign(10)"><div class="cert-swatch">ᛉ</div>Якутский узор II</button>
     </div>
     <div class="admin-actions"><button class="btn btn-primary" type="button" onclick="makeCertificate()">✨ Создать документ</button><button class="admin-secondary" type="button" onclick="clearCertificate()">Очистить поля</button></div>
     <div id="certificatePreview" class="certificate-preview">
@@ -234,7 +272,8 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
       <div class="certificate-recipient" id="certOutName"></div>
       <div class="certificate-body" id="certOutReason"></div>
       <div class="certificate-body" id="certOutEvent"></div>
-      <div class="certificate-footer"><div><span id="certOutPlaceDate"></span></div><div><span id="certOutSigner"></span></div></div>
+      <div class="certificate-footer"><div><span id="certOutSigner"></span></div></div>
+      <div class="certificate-place-date" id="certOutPlaceDate">Вилюйск</div>
       <div class="certificate-mark">❀ ✦ ❀</div>
      </div>
      <div class="admin-actions" style="justify-content:center"><button class="btn btn-primary" type="button" onclick="window.print()">🖨️ Печать / Сохранить PDF</button><button class="admin-secondary" type="button" onclick="document.getElementById('certificatePreview').scrollIntoView({behavior:'smooth'})">Просмотреть грамоту</button></div>
@@ -411,6 +450,13 @@ function makeLesson(){
 }
 
 function certEscape(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let selectedCertificateDesign=1;
+function selectCertificateDesign(n){
+ selectedCertificateDesign=n;
+ document.querySelectorAll('.cert-design').forEach(b=>b.classList.toggle('active',Number(b.dataset.design)===n));
+ const sheet=document.querySelector('.certificate-sheet');
+ if(sheet)sheet.className='certificate-sheet design-'+n;
+}
 function makeCertificate(){
  const name=document.getElementById('certName').value.trim();
  if(!name){showToast('Сначала укажите, кому выдается грамота.');document.getElementById('certName').focus();return;}
@@ -420,19 +466,19 @@ function makeCertificate(){
  const eventName=document.getElementById('certEvent').value.trim();
  const dateValue=document.getElementById('certDate').value;
  const date=dateValue?new Date(dateValue+'T12:00:00').toLocaleDateString('ru-RU') : '';
- const place=document.getElementById('certPlace').value.trim();
  const signer=document.getElementById('certSigner').value.trim();
  document.getElementById('certOutOrg').textContent=org;
  document.getElementById('certOutType').textContent=type;
  document.getElementById('certOutName').textContent=name;
  document.getElementById('certOutReason').textContent=reason;
  document.getElementById('certOutEvent').textContent=eventName;
- document.getElementById('certOutPlaceDate').textContent=[place,date].filter(Boolean).join(', ');
+ document.getElementById('certOutPlaceDate').textContent='Вилюйск'+(date?' • '+date:'');
  document.getElementById('certOutSigner').textContent=signer;
+ selectCertificateDesign(selectedCertificateDesign);
  document.getElementById('certificatePreview').style.display='block';
  document.getElementById('certificatePreview').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function clearCertificate(){['certOrg','certName','certEvent','certDate','certSigner','certPlace'].forEach(id=>document.getElementById(id).value='');document.getElementById('certType').value='ГРАМОТА';document.getElementById('certReason').value='За активное участие и творческие успехи';document.getElementById('certificatePreview').style.display='none';}
+function clearCertificate(){['certOrg','certName','certEvent','certDate','certSigner'].forEach(id=>document.getElementById(id).value='');document.getElementById('certType').value='ГРАМОТА';document.getElementById('certReason').value='За активное участие и творческие успехи';document.getElementById('certificatePreview').style.display='none';selectCertificateDesign(1);}
 
 let language='sah';
 function toggleLanguage(){
