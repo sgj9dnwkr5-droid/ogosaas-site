@@ -100,6 +100,34 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
 @media(max-width:650px){.admin-panel{padding:16px;margin:0 auto}.admin-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-item{align-items:flex-start;flex-direction:column}.admin-item-actions{width:100%}.admin-item-actions button{flex:1}}
 @media(max-width:900px){nav{display:none}.menu-btn{display:block}.grid,.materials{grid-template-columns:repeat(2,1fr)}.hero-wrap{padding:35px;grid-template-columns:1fr  .8fr}.hero-art .child{font-size:115px}}
 @media(max-width:650px){.container{width:min(100% - 26px,1160px)}.nav{height:66px}.brand{font-size:20px}.nav-actions .login{display:none}.hero{padding:22px 0}.hero-wrap{grid-template-columns:1fr;padding:27px 22px;gap:0}.hero-art{min-height:180px}.sun{width:150px;height:150px;right:25%}.hero-art .child{font-size:105px}.book{font-size:55px}.section{padding:25px 0}.section-head h2{font-size:24px}.grid,.materials,.feature{grid-template-columns:1fr}.search-panel{flex-wrap:wrap}.search-panel input{flex-basis:100%}.search-panel select{flex:1}.viluy{grid-template-columns:1fr}.viluy .landscape{display:none}.join{display:block;padding:26px}.join .btn{margin-top:18px}.floating{font-size:11px}}
+
+/* Certificate generator */
+.certificate-tool{background:linear-gradient(120deg,#fff8e8,#edf7ff);border:1px solid #e8edf2;border-radius:25px;padding:25px;box-shadow:var(--shadow)}
+.certificate-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.certificate-form .field{margin:0}.certificate-form .wide{grid-column:1/-1}
+.certificate-form input,.certificate-form select{border:1px solid var(--line);border-radius:11px;padding:12px;width:100%;background:#fff;color:var(--ink)}
+.certificate-preview{display:none;margin-top:22px}
+.certificate-sheet{position:relative;background:#fffdf6;border:9px double #d6ad52;padding:35px 48px;text-align:center;min-height:470px;color:#24364b;overflow:hidden}
+.certificate-sheet:before,.certificate-sheet:after{content:'❀  ✦  ❀';position:absolute;color:#c69b42;font-size:23px;letter-spacing:8px;left:0;right:0}
+.certificate-sheet:before{top:12px}.certificate-sheet:after{bottom:12px}
+.certificate-mark{font-size:30px;color:#c69b42;letter-spacing:9px;margin:10px 0}
+.certificate-org{font-size:16px;font-weight:700;color:#64748b;margin:8px 0 18px}
+.certificate-title{font-family:Georgia,serif;font-size:42px;letter-spacing:3px;color:#315d7e;margin:12px 0}
+.certificate-recipient{font-family:Georgia,serif;font-size:32px;font-weight:bold;color:#9a6d25;margin:22px 0 12px;border-bottom:1px solid #d6c18d;padding-bottom:10px}
+.certificate-body{font-size:18px;line-height:1.6;white-space:pre-wrap;margin:12px auto;max-width:760px}
+.certificate-footer{display:flex;justify-content:space-between;gap:25px;margin-top:35px;text-align:left;font-size:14px}
+.certificate-footer span{display:block;border-top:1px solid #9aa8b4;padding-top:7px;min-width:170px}
+@media(max-width:650px){.certificate-form{grid-template-columns:1fr}.certificate-form .wide{grid-column:auto}.certificate-sheet{padding:30px 18px;min-height:0}.certificate-title{font-size:30px}.certificate-recipient{font-size:25px}.certificate-body{font-size:15px}.certificate-footer{flex-direction:column;margin-top:25px}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body{background:#fff!important}
+ body *{visibility:hidden!important}
+ #certificatePreview,#certificatePreview *{visibility:visible!important}
+ #certificatePreview{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0!important}
+ .certificate-sheet{width:100%;height:185mm;min-height:0;border:9px double #c69b42;padding:28px 45px;display:flex;flex-direction:column;justify-content:center;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .certificate-title{font-size:40px}.certificate-recipient{font-size:30px}.certificate-body{font-size:17px}
+}
+
 </style>
 </head>
 <body>
@@ -110,6 +138,7 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
    <a href="#sections" data-sah="Разделлар" data-ru="Разделы">Разделлар</a>
    <a href="#materials" data-sah="Саҥа материаллар" data-ru="Новые материалы">Саҥа материаллар</a>
    <a href="#tools" data-sah="Промпт-көмө" data-ru="Промпты">Промпт-көмө</a>
+   <a href="#certificates" data-sah="Грамоталар" data-ru="Грамоты">Грамоталар</a>
    <a href="#about" data-sah="Биһиги туһунан" data-ru="О проекте">Биһиги туһунан</a>
   </nav>
   <div class="nav-actions">
@@ -175,6 +204,42 @@ footer{padding:35px 0 25px;color:#758395;font-size:13px}
    <div class="feature">
     <div class="feature-card prompt"><span class="tag">AI PROMPTS</span><h3>Промпт-көмө</h3><p data-sah="Бэлэм промптарынан конспект, оонньуу, сценарий уонна остуоруйа оҥор." data-ru="Готовые запросы для создания конспектов, игр, сценариев и сказок.">Бэлэм промптарынан конспект, оонньуу, сценарий уонна остуоруйа оҥор.</p><button class="btn btn-light" onclick="showToast('Промпт-көмө — следующая версия проекта') " data-sah="Промптар көрүү →" data-ru="Открыть промпты →">Промптар көрүү →</button><span class="emoji">💡</span></div>
     <div class="feature-card builder"><span class="tag">LESSON MAKER</span><h3 data-sah="Занятие конструктор" data-ru="Конструктор занятий">Занятие конструктор</h3><p data-sah="Оҕо сааһынан уонна теманан конспект тиһиктэрин бэлэтээ." data-ru="Соберите основу занятия по возрасту, теме и образовательной области.">Оҕо сааһынан уонна теманан конспект тиһиктэрин бэлэтээ.</p><button class="btn btn-light" onclick="openBuilder()" data-sah="Конструкторду көрүү →" data-ru="Открыть конструктор →">Конструкторду көрүү →</button><span class="emoji">📝</span></div>
+   </div>
+  </div>
+ </section>
+
+
+ <section class="section" id="certificates">
+  <div class="container">
+   <div class="section-head"><div><h2 data-sah="Грамоталар уонна дипломнар" data-ru="Грамоты и дипломы">Грамоталар уонна дипломнар</h2><p data-sah="Оҕолорго уонна педагогтарга аналлаах бэлэм грамоталары оҥор" data-ru="Создайте красивую грамоту или диплом прямо на сайте">Оҕолорго уонна педагогтарга аналлаах бэлэм грамоталары оҥор</p></div></div>
+   <div class="certificate-tool">
+    <p style="margin-top:0;color:var(--muted)">Заполни поля и выбери вид документа — сайт подготовит грамоту, диплом или сурук для печати и сохранения в PDF. Регистрация не требуется.</p>
+    <div class="certificate-form">
+     <div class="field"><label for="certType">Вид документа</label><select id="certType"><option>ГРАМОТА</option><option>ДИПЛОМ</option><option>БЛАГОДАРСТВЕННОЕ ПИСЬМО</option><option>ДОБУН СУРУК</option><option>ТУОҺУ СУРУК</option><option>МАХТАЛ СУРУК</option></select></div>
+     <div class="field"><label for="certOrg">Название учреждения</label><input id="certOrg" placeholder="Например: Детский сад «Кэскил»"></div>
+     <div class="field wide"><label for="certName">Кому выдается</label><input id="certName" placeholder="Имя и фамилия ребёнка или педагога" required></div>
+     <div class="field wide"><label for="certReason">За что награждается</label><input id="certReason" placeholder="За активное участие, победу в конкурсе..." value="За активное участие и творческие успехи"></div>
+     <div class="field"><label for="certEvent">Название мероприятия</label><input id="certEvent" placeholder="Название конкурса или праздника"></div>
+     <div class="field"><label for="certDate">Дата</label><input id="certDate" type="date"></div>
+     <div class="field"><label for="certSigner">Подпись / должность</label><input id="certSigner" placeholder="Заведующий / руководитель"></div>
+     <div class="field"><label for="certPlace">Населённый пункт</label><input id="certPlace" placeholder="Бүлүү / Вилюйск"></div>
+    </div>
+    <div class="admin-actions"><button class="btn btn-primary" type="button" onclick="makeCertificate()">✨ Создать документ</button><button class="admin-secondary" type="button" onclick="clearCertificate()">Очистить поля</button></div>
+    <div id="certificatePreview" class="certificate-preview">
+     <div class="certificate-sheet">
+      <div class="certificate-mark">❀ ✦ ❀</div>
+      <div class="certificate-org" id="certOutOrg"></div>
+      <div class="certificate-title" id="certOutType">ГРАМОТА</div>
+      <div style="font-size:16px;letter-spacing:2px;color:#64748b">НАГРАЖДАЕТСЯ</div>
+      <div class="certificate-recipient" id="certOutName"></div>
+      <div class="certificate-body" id="certOutReason"></div>
+      <div class="certificate-body" id="certOutEvent"></div>
+      <div class="certificate-footer"><div><span id="certOutPlaceDate"></span></div><div><span id="certOutSigner"></span></div></div>
+      <div class="certificate-mark">❀ ✦ ❀</div>
+     </div>
+     <div class="admin-actions" style="justify-content:center"><button class="btn btn-primary" type="button" onclick="window.print()">🖨️ Печать / Сохранить PDF</button><button class="admin-secondary" type="button" onclick="document.getElementById('certificatePreview').scrollIntoView({behavior:'smooth'})">Просмотреть грамоту</button></div>
+     <p style="text-align:center;color:var(--muted);font-size:13px">На iPad в окне печати можно открыть предварительный просмотр и сохранить документ в приложение «Файлы».</p>
+    </div>
    </div>
   </div>
  </section>
@@ -344,6 +409,31 @@ function makeLesson(){
  const result=`ТЕМА: ${topic}\nВОЗРАСТ: ${age}\nОБЛАСТЬ: ${area}\n\n1. Цель и задачи\nОпределить знания и умения, которые дети освоят по теме «${topic}».\n\n2. Организационный момент\nПриветствие, мотивация и создание интереса к теме.\n\n3. Основная часть\nБеседа, наглядный материал, игровые задания и практическая деятельность.\n\n4. Физкультминутка\nКороткая двигательная пауза по теме занятия.\n\n5. Заключительная часть\nПодведение итогов, вопросы детям и рефлексия.\n\nЭто пример структуры. Педагог дополняет и проверяет содержание.`;
  const el=document.getElementById('lessonResult');el.style.display='block';el.textContent=result;
 }
+
+function certEscape(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function makeCertificate(){
+ const name=document.getElementById('certName').value.trim();
+ if(!name){showToast('Сначала укажите, кому выдается грамота.');document.getElementById('certName').focus();return;}
+ const type=document.getElementById('certType').value;
+ const org=document.getElementById('certOrg').value.trim();
+ const reason=document.getElementById('certReason').value.trim();
+ const eventName=document.getElementById('certEvent').value.trim();
+ const dateValue=document.getElementById('certDate').value;
+ const date=dateValue?new Date(dateValue+'T12:00:00').toLocaleDateString('ru-RU') : '';
+ const place=document.getElementById('certPlace').value.trim();
+ const signer=document.getElementById('certSigner').value.trim();
+ document.getElementById('certOutOrg').textContent=org;
+ document.getElementById('certOutType').textContent=type;
+ document.getElementById('certOutName').textContent=name;
+ document.getElementById('certOutReason').textContent=reason;
+ document.getElementById('certOutEvent').textContent=eventName;
+ document.getElementById('certOutPlaceDate').textContent=[place,date].filter(Boolean).join(', ');
+ document.getElementById('certOutSigner').textContent=signer;
+ document.getElementById('certificatePreview').style.display='block';
+ document.getElementById('certificatePreview').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearCertificate(){['certOrg','certName','certEvent','certDate','certSigner','certPlace'].forEach(id=>document.getElementById(id).value='');document.getElementById('certType').value='ГРАМОТА';document.getElementById('certReason').value='За активное участие и творческие успехи';document.getElementById('certificatePreview').style.display='none';}
+
 let language='sah';
 function toggleLanguage(){
  language=language==='sah'?'ru':'sah';
